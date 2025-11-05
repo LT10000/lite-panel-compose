@@ -1,0 +1,10 @@
+services:
+  redis:
+    image: redis:7.2.6           # 使用 Redis 官方镜像
+    container_name: my_redis     # 容器名称，可自定义
+    restart: always              # 自动重启策略
+    ports:
+      - "6379:6379"              # 将主机的 6379 端口映射到容器
+    volumes:
+      - ./data:/data             # 将当前目录下 data 文件夹挂载到容器 /data
+    command: ["redis-server", "--appendonly", "yes"]  # 启动命令，开启持久化
